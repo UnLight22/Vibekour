@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cn46q0b5u8cm1"]
+
+[ext_resource type="Script" uid="uid://clc8agj01an8a" path="res://CityMap.gd" id="1_1bvp3"]
+[ext_resource type="Script" uid="uid://5u3e7thuoaxt" path="res://player.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://digcx7wu8rmmo" path="res://GrappleHooks.gd" id="2_1bvp3"]
+[ext_resource type="PackedScene" path="res://ui/HUD.tscn" id="3_h2yge"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_6q6aa"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ehb64"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lquwl"]
+
+[sub_resource type="Sky" id="Sky_h2yge"]
+sky_material = SubResource("ProceduralSkyMaterial_lquwl")
+
+[sub_resource type="Environment" id="Environment_ig7tw"]
+background_mode = 2
+sky = SubResource("Sky_h2yge")
+
+[node name="Main" type="Node3D" unique_id=1706600703]
+script = ExtResource("1_1bvp3")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1420187442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2.5010872)
+script = ExtResource("1_ig7tw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=429658172]
+mesh = SubResource("CapsuleMesh_6q6aa")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1589912877]
+shape = SubResource("CapsuleShape3D_ehb64")
+
+[node name="Head" type="Node3D" parent="Player" unique_id=1000631114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=983605870]
+
+[node name="Node" type="Node" parent="Player" unique_id=872081138]
+script = ExtResource("2_1bvp3")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=504893750]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 0.23455393, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=273200449]
+environment = SubResource("Environment_ig7tw")
+
+[node name="HUD" parent="." unique_id=316111900 instance=ExtResource("3_h2yge")]
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1837583226]
+script = ExtResource("1_1bvp3")
